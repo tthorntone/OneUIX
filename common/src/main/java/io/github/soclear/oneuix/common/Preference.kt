@@ -24,6 +24,7 @@ data class Preference(
         val disableScreenWakeOnPowerUnplugged: Boolean = false,
         val disableLowBatteryDimming: Boolean = false,
         val disableFlagSecure: Boolean = false,
+        val removeAasaInstallRestriction: Boolean = false,
     )
 
     @Serializable
@@ -126,7 +127,6 @@ data class Preference(
 
         @Serializable
         data class QS(
-            val enableRealtimeBlur: Boolean = false,
             val quickQsTileCount: Int = 0,
             val setQsClockMonospaced: Boolean = false,
             val hideQuickQsTiles: Boolean = false,
@@ -141,6 +141,8 @@ data class Preference(
             val hideQsBarSmartViewAndModes: Boolean = false,
             val alwaysExpandQsTileChunk: Boolean = false,
             val alwaysShowTimeDateOnQs: Boolean = false,
+            val openCalendarWhenTappingDate: Boolean = false,
+            val openClockWhenTappingTime: Boolean = false,
             val disableHighBrightnessDialog: Boolean = false,
             val addBrightnessProgressToQsBar: Boolean = false,
             val addVolumeProgressToQsBar: Boolean = false,
@@ -151,9 +153,11 @@ data class Preference(
 
         @Serializable
         data class AOD(
+            val wallpaperOnly: Boolean = false,
             val hideAODStatusBar: Boolean = false,
             val hideAODChargingInfo: Boolean = false,
             val aodLockSupportLunar: Boolean = false,
+            val removeAODBrightnessLimit: Boolean = false,
         )
 
         @Serializable
@@ -169,6 +173,7 @@ data class Preference(
             val hideLockscreenEmergencyButton: Boolean = false,
             val disableScreenshotCaptureSound: Boolean = false,
             val allowLowBatteryFlashlight: Boolean = false,
+            val deferFaceUnlockUntilSwipe: Boolean = false,
             val customPowerMenu: Boolean = false,
             val powerMenuActions: List<PowerMenuAction> = PowerMenuAction.defaultPreferences()
         )
@@ -217,6 +222,7 @@ data class Preference(
         val hideGalaxyStoreBenefits: Boolean = false,
         val setGalaxyStoreSimOperator: Boolean = false,
         val galaxyStoreSimOperator: String = "",
+        val fixMyFilesNetworkStorage: Boolean = false,
         val makeAllUserAppsAvailable: Boolean = true,
         val setWeatherProviderCN: Boolean = false,
         val showMemoryUsageInRecents: Boolean = false,
